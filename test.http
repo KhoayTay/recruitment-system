@@ -1,7 +1,26 @@
+# REGISTER
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Hieu",
+    "email": "hieu@gmail.com",
+    "password": "123456"
+}
+
+### LOGIN
 POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "hien@gmail.com",
+    "email": "hiep@gmail.com",
     "password": "123456"
 }
+
+### PROTECTED ROUTE
+GET http://localhost:5000/api/protected
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzEzNzY4NCwiZXhwIjoxNzk3MjI0MDg0fQ.i-vLnbfWEw7O8BByvJEvSJaV9GqlxSE4x8StYSAFkyM
+
+### ADMIN ONLY ROUTE
+GET http://localhost:5000/api/admin
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzEzNzY4NCwiZXhwIjoxNzk3MjI0MDg0fQ.i-vLnbfWEw7O8BByvJEvSJaV9GqlxSE4x8StYSAFkyM

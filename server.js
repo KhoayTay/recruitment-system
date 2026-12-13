@@ -2,7 +2,9 @@ require("dotenv").config();
 
 const express = require("express");
 const pool = require("./src/config/db");
+const authMiddleware = require("./src/middleware/authMiddleware");
 const authRoutes = require("./src/routes/authRoutes");
+const adminOnly = require("./src/middleware/roleMiddleware");
 
 const app = express();
 app.use(express.json());
@@ -12,6 +14,32 @@ app.get("/", (req, res) => {
     res.send("Job Tracker API");
 });
 
+app.get(
+    "/api/protected",
+    authMiddleware,
+    (req, res) => {
+
+        res.json({
+            message: "Protected route accessed",
+            user: req.user
+        })
+
+    }
+);
+
+app.get(
+    "/api/admin",
+    authMiddleware,
+    adminOnly,
+    (req, res) => {
+
+        res.json({
+            message: "Admin route accessed"
+        });
+
+    }
+);
+
 const PORT = process.env.PORT || 5000;
 
 pool.getConnection().then(connection => {
@@ -19,7 +47,7 @@ pool.getConnection().then(connection => {
         connection.release();
         app.listen(PORT, () => {
             console.log(
-                "Server running on port ${PORT}"
+                `Server running on port ${PORT}`
             );
         });
     })
