@@ -23,4 +23,23 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvb
 
 ### ADMIN ONLY ROUTE
 GET http://localhost:5000/api/admin
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzEzNzY4NCwiZXhwIjoxNzk3MjI0MDg0fQ.i-vLnbfWEw7O8BByvJEvSJaV9GqlxSE4x8StYSAFkyM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzI0MTc0NywiZXhwIjoxNzk3MzI4MTQ3fQ.RFO6nzYMWcioajarqO48Irj1LtSFHFyTsgee5BvRL1g
+
+### CREATE JOB
+POST http://localhost:5000/api/jobs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzI0MTc0NywiZXhwIjoxNzk3MzI4MTQ3fQ.RFO6nzYMWcioajarqO48Irj1LtSFHFyTsgee5BvRL1g
+Content-Type: application/json
+
+{
+    "title": "Backend Developer",
+    "company": "Microsoft",
+    "description": "NodeJS + MySQL",
+    "location": "Ha Noi",
+    "salary": "1500 USD"
+}
+
+### GET ALL JOBS
+GET http://localhost:5000/api/jobs
+
+### GET JOB BY ID
+GET http://localhost:5000/api/jobs/1
