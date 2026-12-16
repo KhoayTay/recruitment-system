@@ -23,7 +23,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvb
 
 ### ADMIN ONLY ROUTE
 GET http://localhost:5000/api/admin
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzI0MTc0NywiZXhwIjoxNzk3MzI4MTQ3fQ.RFO6nzYMWcioajarqO48Irj1LtSFHFyTsgee5BvRL1g
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzQyMDAzNiwiZXhwIjoxNzk3NTA2NDM2fQ.bQS2yUCzULVDH7lcWfiDJ3Pg0vTM1bm56XVjviy5b1A
 
 ### CREATE JOB
 POST http://localhost:5000/api/jobs
@@ -43,3 +43,24 @@ GET http://localhost:5000/api/jobs
 
 ### GET JOB BY ID
 GET http://localhost:5000/api/jobs/1
+
+### APPLY JOB
+POST http://localhost:5000/api/jobs/1/apply
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NDIwMDAwLCJleHAiOjE3OTc1MDY0MDB9.8FQcaiVyNoCKEi0bC5ebLjBN_J_2NPpOVkr6De_8kww
+
+### GET MY APPLICATIONS
+GET http://localhost:5000/api/applications/my
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NDIwMDAwLCJleHAiOjE3OTc1MDY0MDB9.8FQcaiVyNoCKEi0bC5ebLjBN_J_2NPpOVkr6De_8kww
+
+### CHECK APPLICATION STATUS (ADMIN
+GET http://localhost:5000/api/jobs/1/applications
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzQyMDAzNiwiZXhwIjoxNzk3NTA2NDM2fQ.bQS2yUCzULVDH7lcWfiDJ3Pg0vTM1bm56XVjviy5b1A
+
+### CHANGE APPLICATION STATUS (ADMIN)
+PATCH http://localhost:5000/api/applications/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzQyMDAzNiwiZXhwIjoxNzk3NTA2NDM2fQ.bQS2yUCzULVDH7lcWfiDJ3Pg0vTM1bm56XVjviy5b1A
+Content-Type: application/json
+
+{
+    "status": "Interview"
+}

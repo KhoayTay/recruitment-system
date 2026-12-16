@@ -100,18 +100,32 @@ This project simulates a basic recruitment platform where:
 
 ## Current Progress
 
-- [x] MySQL Database Setup
-- [x] Database Schema Design
-- [x] Users Table
-- [x] Jobs Table
-- [x] Applications Table
-- [x] Password Hashing with bcrypt
-- [x] JWT Token Generation
-- [x] JWT Verification Middleware
-- [x] Role-Based Authorization
-- [ ] Job Management APIs
-- [ ] Application APIs
-- [ ] React Frontend
+### Authentication
+
+- [x] Register
+- [x] Login
+- [x] JWT Authentication
+- [x] Role Authorization
+
+### Job Management
+
+- [x] Create Job
+- [x] Get All Jobs
+- [x] Get Job By ID
+
+### Application Management
+
+- [x] Apply Job
+- [x] View My Applications
+- [x] View Job Applicants
+- [x] Update Application Status
+
+### Frontend
+
+- [ ] React Setup
+- [ ] Authentication Pages
+- [ ] Job Listing Page
+- [ ] Admin Dashboard
 
 ## Project Structure
 

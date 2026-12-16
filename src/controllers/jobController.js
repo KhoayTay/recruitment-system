@@ -63,7 +63,7 @@ const getJobs = async (req, res) => {
 // Get a job by ID
 const getJobById = async (req, res) => {
     try {
-        const { id } = req.params;
+        const { id: jobId } = req.params;
 
         const [jobs] = await pool.query(
             `
@@ -73,7 +73,7 @@ const getJobById = async (req, res) => {
             ON jobs.created_by = users.id
             WHERE jobs.id = ?
             `,
-            [id]
+            [jobId]
         );
 
         if (jobs.length === 0) {

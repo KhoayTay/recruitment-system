@@ -9,6 +9,11 @@ const {
     getJobById
 } = require("../controllers/jobController");
 
+const {
+    applyJob,
+    getCandidateApplications
+} = require("../controllers/applicationController");
+
 // Create a new job
 router.post(
     "/",
@@ -25,8 +30,23 @@ router.get(
 
 // Get a job by ID
 router.get(
-    "/:id",
+    "/:jobId",
     getJobById
+);
+
+// User apply for a job
+router.post(
+    "/:jobId/apply",
+    protect,
+    applyJob
+);
+
+// Admin get all applications from a job
+router.get(
+    "/:jobId/applications",
+    protect,
+    adminOnly,
+    getCandidateApplications
 );
 
 module.exports = router;

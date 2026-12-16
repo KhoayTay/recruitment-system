@@ -6,12 +6,14 @@ const authMiddleware = require("./src/middleware/authMiddleware");
 const authRoutes = require("./src/routes/authRoutes");
 const jobRoutes = require("./src/routes/jobRoutes");
 const adminOnly = require("./src/middleware/roleMiddleware");
+const applicationRoutes = require("./src/routes/applicationRoutes");
 
 const app = express();
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/applications", applicationRoutes);
 
 app.get("/", (req, res) => {
     res.send("Job Tracker API");
