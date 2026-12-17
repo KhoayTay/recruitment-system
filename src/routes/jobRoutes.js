@@ -6,7 +6,9 @@ const adminOnly = require("../middleware/roleMiddleware");
 const {
     createJob,
     getJobs,
-    getJobById
+    getJobById,
+    updateJob,
+    deleteJob
 } = require("../controllers/jobController");
 
 const {
@@ -47,6 +49,22 @@ router.get(
     protect,
     adminOnly,
     getCandidateApplications
+);
+
+// Admin update a job by ID
+router.put(
+    "/:jobId",
+    protect,
+    adminOnly,
+    updateJob
+);
+
+// Admin delete a job by ID
+router.delete(
+    "/:jobId",
+    protect,
+    adminOnly,
+    deleteJob
 );
 
 module.exports = router;

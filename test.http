@@ -13,7 +13,7 @@ POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "hiep@gmail.com",
+    "email": "hieu@gmail.com",
     "password": "123456"
 }
 
@@ -27,15 +27,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvb
 
 ### CREATE JOB
 POST http://localhost:5000/api/jobs
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzI0MTc0NywiZXhwIjoxNzk3MzI4MTQ3fQ.RFO6nzYMWcioajarqO48Irj1LtSFHFyTsgee5BvRL1g
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzUwMzA5OCwiZXhwIjoxNzk3NTg5NDk4fQ.7VrBaQP1SJ0qoxmzttkIa8Exq9OyxK73xEA11QucZV8
 Content-Type: application/json
 
 {
-    "title": "Backend Developer",
-    "company": "Microsoft",
-    "description": "NodeJS + MySQL",
+    "title": "IT helpdesk",
+    "company": "FPT",
+    "description": "This is a helpdesk position for IT support",
     "location": "Ha Noi",
-    "salary": "1500 USD"
+    "salary": "1000 USD"
 }
 
 ### GET ALL JOBS
@@ -45,14 +45,14 @@ GET http://localhost:5000/api/jobs
 GET http://localhost:5000/api/jobs/1
 
 ### APPLY JOB
-POST http://localhost:5000/api/jobs/1/apply
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NDIwMDAwLCJleHAiOjE3OTc1MDY0MDB9.8FQcaiVyNoCKEi0bC5ebLjBN_J_2NPpOVkr6De_8kww
+POST http://localhost:5000/api/jobs/2/apply
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NTAzMTQ2LCJleHAiOjE3OTc1ODk1NDZ9.L_Z1hD05qE9lphwuX2RSapH6zCY1itSjADND4hd-55I
 
 ### GET MY APPLICATIONS
 GET http://localhost:5000/api/applications/my
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NDIwMDAwLCJleHAiOjE3OTc1MDY0MDB9.8FQcaiVyNoCKEi0bC5ebLjBN_J_2NPpOVkr6De_8kww
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NTAzMTQ2LCJleHAiOjE3OTc1ODk1NDZ9.L_Z1hD05qE9lphwuX2RSapH6zCY1itSjADND4hd-55I
 
-### CHECK APPLICATION STATUS (ADMIN
+### CHECK APPLICATION STATUS (ADMIN)
 GET http://localhost:5000/api/jobs/1/applications
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzQyMDAzNiwiZXhwIjoxNzk3NTA2NDM2fQ.bQS2yUCzULVDH7lcWfiDJ3Pg0vTM1bm56XVjviy5b1A
 
@@ -64,3 +64,8 @@ Content-Type: application/json
 {
     "status": "Interview"
 }
+
+### DELETE JOB (ADMIN)
+DELETE http://localhost:5000/api/jobs/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzUwMzA5OCwiZXhwIjoxNzk3NTg5NDk4fQ.7VrBaQP1SJ0qoxmzttkIa8Exq9OyxK73xEA11QucZV8
+

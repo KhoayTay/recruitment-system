@@ -112,6 +112,8 @@ This project simulates a basic recruitment platform where:
 - [x] Create Job
 - [x] Get All Jobs
 - [x] Get Job By ID
+- [x] Update Job
+- [x] Delete Job
 
 ### Application Management
 
