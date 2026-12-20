@@ -1,7 +1,10 @@
 import { Routes, Route } from "react-router";
 
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import JobList from "./pages/JobList";
 import JobDetail from "./pages/JobDetail";
+
 
 function App() {
     return (
@@ -17,6 +20,16 @@ function App() {
                 <Route
                     path="/jobs/:jobId"
                     element={<JobDetail />}
+                />
+
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/register"
+                    element={<Register />}
                 />
             </Routes>
         </div>
