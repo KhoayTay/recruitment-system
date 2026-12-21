@@ -168,10 +168,15 @@ Application statuses:
     │   ├── public/
     │   ├── src/
     │   │   ├── components/
-    │   │   │   └── JobCard.jsx
+    │   │   │   ├── JobCard.jsx
+    │   │   │   └── NavBar.jsx
+    │   │   ├── context/
+    │   │   │   ├── AuthContext.js
+    │   │   │   ├── AuthContext.jsx
+    │   │   │   └── useAuth.js
     │   │   ├── pages/
-    │   │   │   ├── JobList.jsx
     │   │   │   ├── JobDetail.jsx
+    │   │   │   ├── JobList.jsx
     │   │   │   ├── Login.jsx
     │   │   │   └── Register.jsx
     │   │   ├── App.jsx
@@ -261,8 +266,8 @@ The frontend is typically available at:
 - [x] React Setup
 - [x] Job Listing
 - [x] Job Detail
-- [ ] Login & Register
-- [ ] Apply Job
+- [x] Login & Register
+- [x] Apply Job
 - [ ] My Applications
 - [ ] Admin Dashboard
 
