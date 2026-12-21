@@ -109,3 +109,75 @@ body {
 .auth-page button:hover:not(:disabled) {
     background: #1d4ed8;
 }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.navbar a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links button {
+    padding: 10px 16px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.nav-links button:hover {
+    background: #b91c1c;
+}
+
+.apply-button {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 15px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.apply-button:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.apply-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.apply-success {
+    color: #15803d;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.apply-error {
+    color: #dc2626;
+    margin-top: 15px;
+}

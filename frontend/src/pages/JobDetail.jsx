@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useNavigate } from "react-router";
+import { useAuth } from "../context/useAuth";
 
 function JobDetail() {
     const { jobId } = useParams();
+    const navigate = useNavigate();
+    const { token, isAuthenticated, logout } = useAuth();
 
     const [job, setJob] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [applying, setApplying] = useState(false);
+    const [applyMessage, setApplyMessage] = useState("");
+    const [applyError, setApplyError] = useState("");
+    const [applied, setApplied] = useState(false);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -48,6 +56,61 @@ function JobDetail() {
         return () => controller.abort();
     }, [jobId]);
 
+    const handleApply = async () => {
+        if (!isAuthenticated || !token) {
+            navigate("/login");
+            return;
+        }
+
+        if (applying || applied) {
+            return;
+        }
+
+        setApplying(true);
+        setApplyError("");
+        setApplyMessage("");
+
+        try {
+            const response = await fetch(
+                `/api/jobs/${jobId}/apply`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const contentType = response.headers.get("content-type");
+
+            const data = contentType?.includes("application/json")
+                ? await response.json()
+                : {};
+
+            if (response.status === 401) {
+                logout();
+                navigate("/login", { replace: true });
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message ||
+                    data.error ||
+                    `Application failed (${response.status})`
+                );
+            }
+
+            setApplied(true);
+            setApplyMessage("Application submitted successfully!");
+
+        } catch (error) {
+            setApplyError(error.message);
+        } finally {
+            setApplying(false);
+        }
+    };
+
     return (
         <div className="job-detail">
             <Link to="/">← Back to Jobs</Link>
@@ -67,9 +130,30 @@ function JobDetail() {
                     <h3>Job Description</h3>
                     <p>{job.description}</p>
 
-                    <button type="button" disabled>
-                        Apply Now
+                    <button
+                        type="button"
+                        className="apply-button"
+                        onClick={handleApply}
+                        disabled={applying || applied}
+                    >
+                        {applying
+                            ? "Applying..."
+                            : applied
+                                ? "Applied"
+                                : "Apply Now"}
                     </button>
+
+                    {applyMessage && (
+                        <p className="apply-success" role="status">
+                            {applyMessage}
+                        </p>
+                    )}
+
+                    {applyError && (
+                        <p className="apply-error" role="alert">
+                            {applyError}
+                        </p>
+                    )}
                 </article>
             )}
         </div>

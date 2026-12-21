@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { useAuth } from "../context/useAuth";
 
 function Login() {
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -41,8 +43,7 @@ function Login() {
                 throw new Error("Token not received");
             }
 
-            // Temporary authentication storage for MVP
-            sessionStorage.setItem("token", data.token);
+            login(data.token);
             navigate("/");
 
         } catch (error) {

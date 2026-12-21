@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import NavBar from "./components/NavBar";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -10,6 +11,8 @@ function App() {
     return (
         <div className="app-container">
             <h1>Recruitment System</h1>
+
+            <NavBar />
 
             <Routes>
                 <Route
