@@ -73,9 +73,9 @@ The project aims to demonstrate RESTful API development, authentication, role-ba
 - [x] React Router Setup
 - [x] Register Page
 - [x] Login Page
-- [ ] Authentication State Management
-- [ ] Apply Job Integration
-- [ ] My Applications Page
+- [x] Authentication State Management
+- [x] Apply Job Integration
+- [x] My Applications Page
 - [ ] Admin Dashboard
 - [ ] Applicant Management Interface
 
@@ -178,6 +178,7 @@ Application statuses:
     │   │   │   ├── JobDetail.jsx
     │   │   │   ├── JobList.jsx
     │   │   │   ├── Login.jsx
+    │   │   │   ├── MyApplications.jsx
     │   │   │   └── Register.jsx
     │   │   ├── App.jsx
     │   │   └── main.jsx
