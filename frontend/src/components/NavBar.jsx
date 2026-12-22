@@ -16,12 +16,18 @@ function NavBar() {
 
             <div className="nav-links">
                 {isAuthenticated ? (
-                    <button
-                        type="button"
-                        onClick={handleLogout}
-                    >
-                        Logout
-                    </button>
+                    <>
+                        <Link to="/my-applications">
+                            My Applications
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    </>
                 ) : (
                     <>
                         <Link to="/login">Login</Link>

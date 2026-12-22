@@ -181,3 +181,51 @@ body {
     color: #dc2626;
     margin-top: 15px;
 }
+
+.applications-page {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.applications-page h2 {
+    margin-bottom: 25px;
+}
+
+.application-card {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.application-card h3 {
+    margin-top: 0;
+    color: #2563eb;
+}
+
+.application-card p {
+    line-height: 1.6;
+}
+
+.application-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.application-card a:hover {
+    text-decoration: underline;
+}
+
+.application-status {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 6px;
+    font-weight: 500;
+}

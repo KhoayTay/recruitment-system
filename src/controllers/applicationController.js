@@ -68,7 +68,9 @@ const getMyApplications = async (req, res) => {
             `
             SELECT
                     applications.id,
+                    applications.job_id,
                     applications.status,
+                    applications.applied_at,
 
                     jobs.title,
                     jobs.company,

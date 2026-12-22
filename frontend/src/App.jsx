@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import JobList from "./pages/JobList";
 import JobDetail from "./pages/JobDetail";
+import MyApplications from "./pages/MyApplications";
 
 
 function App() {
@@ -33,6 +34,11 @@ function App() {
                 <Route
                     path="/register"
                     element={<Register />}
+                />
+
+                <Route
+                    path="/my-applications"
+                    element={<MyApplications />}
                 />
             </Routes>
         </div>
