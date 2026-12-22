@@ -229,3 +229,42 @@ body {
     border-radius: 6px;
     font-weight: 500;
 }
+
+.admin-dashboard {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.admin-dashboard h2 {
+    margin-bottom: 25px;
+}
+
+.admin-job-card {
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.admin-job-card h3 {
+    margin-top: 0;
+    color: #2563eb;
+}
+
+.admin-job-card p {
+    line-height: 1.6;
+}
+
+.admin-job-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.admin-job-card a:hover {
+    text-decoration: underline;
+}

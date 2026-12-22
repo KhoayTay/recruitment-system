@@ -1,10 +1,37 @@
 import { useState } from "react";
 import { AuthContext } from "./AuthContext.js";
 
+function getRoleFromToken(token) {
+    if (!token) {
+        return null;
+    }
+
+    try {
+        const payload = token.split(".")[1];
+
+        const base64 = payload
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const decoded = JSON.parse(atob(base64));
+
+        if (!decoded.exp || decoded.exp * 1000 <= Date.now()) {
+            return null;
+        }
+
+        return decoded.role?.toLowerCase() || null;
+
+    } catch {
+        return null;
+    }
+}
+
 export function AuthProvider({ children }) {
     const [token, setToken] = useState(
         () => sessionStorage.getItem("token")
     );
+
+    const role = getRoleFromToken(token);
 
     const login = (newToken) => {
         sessionStorage.setItem("token", newToken);
@@ -20,7 +47,9 @@ export function AuthProvider({ children }) {
         <AuthContext.Provider
             value={{
                 token,
-                isAuthenticated: Boolean(token),
+                role,
+                isAuthenticated: Boolean(token && role),
+                isAdmin: role === "admin",
                 login,
                 logout
             }}

@@ -3,7 +3,7 @@ import { useAuth } from "../context/useAuth";
 
 function NavBar() {
     const navigate = useNavigate();
-    const { isAuthenticated, logout } = useAuth();
+    const { isAuthenticated, isAdmin, logout } = useAuth();
 
     const handleLogout = () => {
         logout();
@@ -17,6 +17,12 @@ function NavBar() {
             <div className="nav-links">
                 {isAuthenticated ? (
                     <>
+                        {isAdmin && (
+                            <Link to="/admin">
+                                Admin Dashboard
+                            </Link>
+                        )}
+
                         <Link to="/my-applications">
                             My Applications
                         </Link>
