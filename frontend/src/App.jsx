@@ -8,6 +8,8 @@ import JobList from "./pages/JobList";
 import JobDetail from "./pages/JobDetail";
 import MyApplications from "./pages/MyApplications";
 import AdminDashboard from "./pages/AdminDashboard";
+import CreateJob from "./pages/CreateJob";
+import EditJob from "./pages/EditJob";
 
 
 function App() {
@@ -51,6 +53,25 @@ function App() {
                         </AdminRoute>
                     }
                 />
+
+                <Route
+                    path="/admin/jobs/new"
+                    element={
+                        <AdminRoute>
+                            <CreateJob />
+                        </AdminRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/jobs/:jobId/edit"
+                    element={
+                        <AdminRoute>
+                            <EditJob />
+                        </AdminRoute>
+                    }
+                />
+
             </Routes>
         </div>
     );

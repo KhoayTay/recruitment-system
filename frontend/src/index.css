@@ -260,11 +260,85 @@ body {
 
 .admin-job-card a {
     display: inline-block;
-    margin-top: 10px;
+/*    margin-top: 10px;*/
     color: #2563eb;
     text-decoration: none;
 }
 
 .admin-job-card a:hover {
     text-decoration: underline;
+}
+
+.auth-page textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.auth-page textarea:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.admin-actions a,
+.admin-actions button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-actions .edit-button {
+    background: #2563eb;
+    color: white;
+}
+
+.admin-actions .edit-button:hover {
+    background: #1d4ed8;
+    text-decoration: none;
+}
+
+.admin-actions .delete-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+
+.admin-actions .delete-button:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.admin-actions .delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.admin-actions a,
+.admin-actions button {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    box-sizing: border-box;
 }
