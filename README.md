@@ -177,6 +177,8 @@ Application statuses:
     │   │   │   └── useAuth.js
     │   │   ├── pages/
     │   │   │   ├── AdminDashboard.jsx
+    │   │   │   ├── CreateJob.jsx
+    │   │   │   ├── EditJob.jsx
     │   │   │   ├── JobDetail.jsx
     │   │   │   ├── JobList.jsx
     │   │   │   ├── Login.jsx
@@ -275,7 +277,7 @@ The frontend is typically available at:
 - [x] My Applications
 - [x] Admin Dashboard
 - [x] Admin Route Protection
-- [ ] Admin Job Management
+- [x] Admin Job Management
 - [ ] Applicant Management
 
 ### Phase 4: Improvements & Deployment
