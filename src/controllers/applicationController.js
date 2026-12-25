@@ -110,6 +110,7 @@ const getCandidateApplications = async (req, res) => {
             SELECT
                 applications.id,
                 applications.status,
+                applications.applied_at,
                 users.id AS user_id,
                 users.name,
                 users.email
@@ -118,6 +119,7 @@ const getCandidateApplications = async (req, res) => {
             JOIN users
             ON applications.user_id = users.id
             WHERE applications.job_id = ?
+            ORDER BY applications.applied_at DESC
             `,
             [jobId]
         );

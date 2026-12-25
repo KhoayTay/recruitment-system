@@ -155,6 +155,13 @@ function AdminDashboard() {
                             Edit Job
                         </Link>
 
+                        <Link
+                            to={`/admin/jobs/${job.id}/applicants`}
+                            className="applicants-button"
+                        >
+                            View Applicants
+                        </Link>
+
                         <button
                             type="button"
                             className="delete-button"

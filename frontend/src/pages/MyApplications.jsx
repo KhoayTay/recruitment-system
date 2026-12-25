@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../context/useAuth.js";
+import ApplicationCard from "../components/ApplicationCard";
 
 function MyApplications() {
     const { token, isAuthenticated } = useAuth();
@@ -104,44 +105,12 @@ function MyApplications() {
             )}
 
             {!loading && !error && applications.map((application) => (
-                <div
+                <ApplicationCard
                     key={application.id}
-                    className="application-card"
-                >
-                    <h3>
-                        {application.job_title ??
-                            application.title ??
-                            `Job #${application.job_id}`}
-                    </h3>
-
-                    {application.company && (
-                        <p>
-                            <strong>Company:</strong>{" "}
-                            {application.company}
-                        </p>
-                    )}
-
-                    <p>
-                        <strong>Status:</strong>{" "}
-                        <span className="application-status">
-                            {application.status}
-                        </span>
-                    </p>
-
-                    <p>
-                        <strong>Applied At:</strong>{" "}
-                        {application.applied_at
-                            ? new Date(
-                                application.applied_at
-                            ).toLocaleString()
-                            : "N/A"}
-                    </p>
-
-                    <Link to={`/jobs/${application.job_id}`}>
-                        View Job Details
-                    </Link>
-                </div>
+                    application={application}
+                />
             ))}
+
         </div>
     );
 }

@@ -10,7 +10,7 @@ import MyApplications from "./pages/MyApplications";
 import AdminDashboard from "./pages/AdminDashboard";
 import CreateJob from "./pages/CreateJob";
 import EditJob from "./pages/EditJob";
-
+import Applicants from "./pages/Applicants";
 
 function App() {
     return (
@@ -68,6 +68,15 @@ function App() {
                     element={
                         <AdminRoute>
                             <EditJob />
+                        </AdminRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/jobs/:jobId/applicants"
+                    element={
+                        <AdminRoute>
+                            <Applicants />
                         </AdminRoute>
                     }
                 />

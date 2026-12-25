@@ -27,9 +27,9 @@ body {
     border-radius: 6px;
 }
 
-.view-details:hover {
-    background: #1d4ed8;
-}
+    .view-details:hover {
+        background: #1d4ed8;
+    }
 
 .job-detail {
     background: white;
@@ -38,13 +38,13 @@ body {
     border: 1px solid #e5e7eb;
 }
 
-.job-detail h2 {
-    color: #2563eb;
-}
+    .job-detail h2 {
+        color: #2563eb;
+    }
 
-.job-detail p {
-    line-height: 1.7;
-}
+    .job-detail p {
+        line-height: 1.7;
+    }
 
 .auth-page {
     max-width: 400px;
@@ -55,60 +55,60 @@ body {
     border-radius: 10px;
 }
 
-.auth-page form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+    .auth-page form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
 
-.auth-page input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
+    .auth-page input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
 
-.auth-page button {
-    padding: 12px;
-    margin-top: 10px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
+    .auth-page button {
+        padding: 12px;
+        margin-top: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
 
-.auth-page button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
+        .auth-page button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-.auth-page h2 {
-    text-align: center;
-    margin-bottom: 24px;
-}
+    .auth-page h2 {
+        text-align: center;
+        margin-bottom: 24px;
+    }
 
-.auth-page input:focus {
-    outline: 2px solid #2563eb;
-    outline-offset: 1px;
-}
+    .auth-page input:focus {
+        outline: 2px solid #2563eb;
+        outline-offset: 1px;
+    }
 
-.auth-page p {
-    text-align: center;
-    margin-top: 20px;
-}
+    .auth-page p {
+        text-align: center;
+        margin-top: 20px;
+    }
 
-.auth-page a {
-    color: #2563eb;
-    text-decoration: none;
-}
+    .auth-page a {
+        color: #2563eb;
+        text-decoration: none;
+    }
 
-.auth-page a:hover {
-    text-decoration: underline;
-}
+        .auth-page a:hover {
+            text-decoration: underline;
+        }
 
-.auth-page button:hover:not(:disabled) {
-    background: #1d4ed8;
-}
+    .auth-page button:hover:not(:disabled) {
+        background: #1d4ed8;
+    }
 
 .navbar {
     display: flex;
@@ -121,15 +121,15 @@ body {
     border-radius: 10px;
 }
 
-.navbar a {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 500;
-}
+    .navbar a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+    }
 
-.navbar a:hover {
-    text-decoration: underline;
-}
+        .navbar a:hover {
+            text-decoration: underline;
+        }
 
 .nav-links {
     display: flex;
@@ -137,18 +137,18 @@ body {
     gap: 20px;
 }
 
-.nav-links button {
-    padding: 10px 16px;
-    background: #dc2626;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
+    .nav-links button {
+        padding: 10px 16px;
+        background: #dc2626;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
 
-.nav-links button:hover {
-    background: #b91c1c;
-}
+        .nav-links button:hover {
+            background: #b91c1c;
+        }
 
 .apply-button {
     display: inline-block;
@@ -162,14 +162,14 @@ body {
     font-size: 14px;
 }
 
-.apply-button:hover:not(:disabled) {
-    background: #15803d;
-}
+    .apply-button:hover:not(:disabled) {
+        background: #15803d;
+    }
 
-.apply-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
+    .apply-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
 
 .apply-success {
     color: #15803d;
@@ -182,6 +182,18 @@ body {
     margin-top: 15px;
 }
 
+.application-result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+}
+
+    .application-result strong {
+        margin-right: 8px;
+    }
+
 .applications-page {
     background: white;
     padding: 30px;
@@ -189,9 +201,9 @@ body {
     border: 1px solid #e5e7eb;
 }
 
-.applications-page h2 {
-    margin-bottom: 25px;
-}
+    .applications-page h2 {
+        margin-bottom: 25px;
+    }
 
 .application-card {
     padding: 20px;
@@ -201,25 +213,25 @@ body {
     background: #f9fafb;
 }
 
-.application-card h3 {
-    margin-top: 0;
-    color: #2563eb;
-}
+    .application-card h3 {
+        margin-top: 0;
+        color: #2563eb;
+    }
 
-.application-card p {
-    line-height: 1.6;
-}
+    .application-card p {
+        line-height: 1.6;
+    }
 
-.application-card a {
-    display: inline-block;
-    margin-top: 10px;
-    color: #2563eb;
-    text-decoration: none;
-}
+    .application-card a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #2563eb;
+        text-decoration: none;
+    }
 
-.application-card a:hover {
-    text-decoration: underline;
-}
+        .application-card a:hover {
+            text-decoration: underline;
+        }
 
 .application-status {
     display: inline-block;
@@ -237,9 +249,9 @@ body {
     border-radius: 10px;
 }
 
-.admin-dashboard h2 {
-    margin-bottom: 25px;
-}
+    .admin-dashboard h2 {
+        margin-bottom: 25px;
+    }
 
 .admin-job-card {
     padding: 20px;
@@ -249,25 +261,24 @@ body {
     border-radius: 8px;
 }
 
-.admin-job-card h3 {
-    margin-top: 0;
-    color: #2563eb;
-}
+    .admin-job-card h3 {
+        margin-top: 0;
+        color: #2563eb;
+    }
 
-.admin-job-card p {
-    line-height: 1.6;
-}
+    .admin-job-card p {
+        line-height: 1.6;
+    }
 
-.admin-job-card a {
-    display: inline-block;
-/*    margin-top: 10px;*/
-    color: #2563eb;
-    text-decoration: none;
-}
+    .admin-job-card a {
+        display: inline-block;
+        color: #2563eb;
+        text-decoration: none;
+    }
 
-.admin-job-card a:hover {
-    text-decoration: underline;
-}
+        .admin-job-card a:hover {
+            text-decoration: underline;
+        }
 
 .auth-page textarea {
     padding: 10px;
@@ -278,10 +289,10 @@ body {
     resize: vertical;
 }
 
-.auth-page textarea:focus {
-    outline: 2px solid #2563eb;
-    outline-offset: 1px;
-}
+    .auth-page textarea:focus {
+        outline: 2px solid #2563eb;
+        outline-offset: 1px;
+    }
 
 .admin-actions {
     display: flex;
@@ -290,55 +301,111 @@ body {
     margin-top: 15px;
 }
 
-.admin-actions a,
-.admin-actions button {
-    display: inline-block;
-    padding: 10px 16px;
+    .admin-actions a,
+    .admin-actions button {
+        display: inline-block;
+        margin: 0;
+        padding: 10px 16px;
+        font-size: 14px;
+        line-height: 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        box-sizing: border-box;
+        cursor: pointer;
+    }
+
+    .admin-actions .edit-button {
+        background: #2563eb;
+        color: white;
+    }
+
+        .admin-actions .edit-button:hover {
+            background: #1d4ed8;
+            text-decoration: none;
+        }
+
+    .admin-actions .delete-button {
+        background: #dc2626;
+        color: white;
+        border: none;
+    }
+
+        .admin-actions .delete-button:hover:not(:disabled) {
+            background: #b91c1c;
+        }
+
+        .admin-actions .delete-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+    .admin-actions .applicants-button {
+        background: #0f766e;
+        color: white;
+    }
+
+        .admin-actions .applicants-button:hover {
+            background: #115e59;
+            text-decoration: none;
+        }
+
+.admin-job-card select {
+    display: block;
+    margin-top: 10px;
+    padding: 10px;
+    min-width: 180px;
+    border: 1px solid #ccc;
     border-radius: 6px;
-    font-size: 14px;
-    text-decoration: none;
+    background: white;
     cursor: pointer;
 }
 
-.admin-actions .edit-button {
-    background: #2563eb;
-    color: white;
-}
+    .admin-job-card select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
 
-.admin-actions .edit-button:hover {
-    background: #1d4ed8;
-    text-decoration: none;
-}
-
-.admin-actions .delete-button {
-    background: #dc2626;
-    color: white;
-    border: none;
-}
-
-.admin-actions .delete-button:hover:not(:disabled) {
-    background: #b91c1c;
-}
-
-.admin-actions .delete-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.admin-actions {
+.applicant-actions {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 15px;
 }
 
-.admin-actions a,
-.admin-actions button {
-    margin: 0;
+.status-button {
     padding: 10px 16px;
-    font-size: 14px;
-    line-height: 20px;
+    border: none;
     border-radius: 6px;
-    text-decoration: none;
-    box-sizing: border-box;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.status-interview {
+    background: #2563eb;
+}
+
+    .status-interview:hover:not(:disabled) {
+        background: #1d4ed8;
+    }
+
+.status-offer {
+    background: #16a34a;
+}
+
+    .status-offer:hover:not(:disabled) {
+        background: #15803d;
+    }
+
+.status-rejected {
+    background: #dc2626;
+}
+
+    .status-rejected:hover:not(:disabled) {
+        background: #b91c1c;
+    }
+
+.status-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
