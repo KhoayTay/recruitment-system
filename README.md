@@ -77,7 +77,7 @@ The project aims to demonstrate RESTful API development, authentication, role-ba
 - [x] Apply Job Integration
 - [x] My Applications Page
 - [x] Admin Dashboard
-- [ ] Applicant Management Interface
+- [x] Applicant Management Interface
 
 ## Database Design
 
@@ -158,17 +158,12 @@ Application statuses:
     ├── database/
     │   └── schema.sql
     │
-    ├── src/
-    │   ├── config/
-    │   ├── controllers/
-    │   ├── middleware/
-    │   └── routes/
-    │
     ├── frontend/
     │   ├── public/
     │   ├── src/
     │   │   ├── components/
     │   │   │   ├── AdminRoute.jsx
+    │   │   │   ├── ApplicationCard.jsx
     │   │   │   ├── JobCard.jsx
     │   │   │   └── NavBar.jsx
     │   │   ├── context/
@@ -177,6 +172,7 @@ Application statuses:
     │   │   │   └── useAuth.js
     │   │   ├── pages/
     │   │   │   ├── AdminDashboard.jsx
+    │   │   │   ├── Applicants.jsx
     │   │   │   ├── CreateJob.jsx
     │   │   │   ├── EditJob.jsx
     │   │   │   ├── JobDetail.jsx
@@ -188,6 +184,21 @@ Application statuses:
     │   │   ├── index.css
     │   │   └── main.jsx
     │   └── package.json
+    │
+    ├── src/
+    │   ├── config/
+    │   │   └── db.js
+    │   ├── controllers/
+    │   │   ├── applicationController.js
+    │   │   ├── authController.js
+    │   │   └── jobController.js
+    │   ├── middleware/
+    │   │   ├── authMiddleware.js
+    │   │   └── roleMiddleware.js
+    │   └── routes/
+    │       ├── applicationRoutes.js
+    │       ├── authRoutes.js
+    │       └── jobRoutes.js
     │
     ├── server.js
     ├── package.json
@@ -278,7 +289,7 @@ The frontend is typically available at:
 - [x] Admin Dashboard
 - [x] Admin Route Protection
 - [x] Admin Job Management
-- [ ] Applicant Management
+- [x] Applicant Management
 
 ### Phase 4: Improvements & Deployment
 - [ ] Enhanced Input Validation
