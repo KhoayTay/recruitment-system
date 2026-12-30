@@ -50,7 +50,7 @@ const PORT = process.env.PORT || 5000;
 pool.getConnection().then(connection => {
         console.log("MySQL Connected");
         connection.release();
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log(
                 `Server running on port ${PORT}`
             );
@@ -58,6 +58,7 @@ pool.getConnection().then(connection => {
     })
     .catch(error => {
 
-        console.error(error);
+        console.error("Database connection failed:", error);
+        process.exitCode = 1;
 
     });

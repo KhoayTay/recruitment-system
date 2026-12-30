@@ -126,7 +126,9 @@ const updateJob = async (req, res) => {
             salary
         ];
 
-        if (fields.some(value => typeof value !== "string" || value.trim() === "")) {
+        if (Object.values(fields).some(
+            value => typeof value !== "string" || value.trim() === ""
+        )) {
             return res.status(400).json({
                 message: "All fields are required"
             });

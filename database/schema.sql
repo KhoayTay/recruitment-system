@@ -1,6 +1,8 @@
-CREATE DATABASE recruitment_system;
+-- CREATE DATABASE recruitment_system;
 
-USE recruitment_system;
+-- USE recruitment_system;
+
+USE railway;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
