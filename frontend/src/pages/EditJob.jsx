@@ -87,7 +87,7 @@ function EditJob() {
             const response = await fetch(
                 `/api/jobs/${jobId}`,
                 {
-                    method: "PUT",
+                    method: "PATCH",
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${token}`

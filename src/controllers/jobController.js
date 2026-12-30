@@ -99,76 +99,83 @@ const getJobById = async (req, res) => {
 };
 
 const updateJob = async (req, res) => {
-
     try {
         const { jobId } = req.params;
 
-        // Validate jobId
         if (!/^[1-9]\d*$/.test(jobId)) {
             return res.status(400).json({
                 message: "Invalid job ID"
             });
         }
 
-        const {
-            title,
-            company,
-            description,
-            location,
-            salary
-        } = req.body;
-
-        const [fields] = [
-            title,
-            company,
-            description,
-            location,
-            salary
+        const allowedFields = [
+            "title",
+            "company",
+            "description",
+            "location",
+            "salary"
         ];
 
-        if (Object.values(fields).some(
-            value => typeof value !== "string" || value.trim() === ""
-        )) {
+        const updates = Object.entries(req.body ?? {});
+
+        if (
+            updates.length === 0 ||
+            updates.some(([key]) => !allowedFields.includes(key))
+        ) {
             return res.status(400).json({
-                message: "All fields are required"
+                message: "No valid fields provided"
             });
         }
 
-        const [result] = await pool.query(
-            `
-            UPDATE jobs
-
-            SET title = ?,
-                company = ?,
-                description = ?,
-                location = ?,
-                salary = ?
-
-            WHERE id = ?
-            `,
-            [
-                title.trim(),
-                company.trim(),
-                description.trim(),
-                location.trim(),
-                salary.trim(),
-                jobId
-            ]
+        const hasInvalidValue = updates.some(
+            ([, value]) =>
+                typeof value !== "string" ||
+                value.trim() === ""
         );
 
-        if (result.effectedRows === 0) {
-            return res.status(404).json({
-                message: "Job not found"
+        if (hasInvalidValue) {
+            return res.status(400).json({
+                message: "Invalid field value"
             });
         }
 
+        const setClause = updates
+            .map(([key]) => `${key} = ?`)
+            .join(", ");
+
+        const values = updates.map(
+            ([, value]) => value.trim()
+        );
+
+        const [result] = await pool.query(
+            `UPDATE jobs SET ${setClause} WHERE id = ?`,
+            [...values, jobId]
+        );
+
+        if (result.affectedRows === 0) {
+            const [existingJobs] = await pool.query(
+                "SELECT id FROM jobs WHERE id = ?",
+                [jobId]
+            );
+
+            if (existingJobs.length === 0) {
+                return res.status(404).json({
+                    message: "Job not found"
+                });
+            }
+        }
+
+        return res.status(200).json({
+            message: "Job updated successfully"
+        });
+
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            message: "Fail to update job"
+        console.error("Update job error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update job"
         });
     }
-
 };
 
 const deleteJob = async (req, res) => {

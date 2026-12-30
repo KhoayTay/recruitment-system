@@ -52,7 +52,7 @@ router.get(
 );
 
 // Admin update a job by ID
-router.put(
+router.patch(
     "/:jobId",
     protect,
     adminOnly,
