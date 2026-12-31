@@ -1,209 +1,129 @@
 # Recruitment System
 
-A full-stack recruitment platform built with Node.js, Express.js, MySQL, and ReactJS.
+A full-stack recruitment platform built with Node.js, Express.js, MySQL, and React.
+
+- **Live website:** https://recruitment-system-rho-lac.vercel.app
+- **Backend API:** https://recruitment-system-production-988cddec.up.railway.app
+- **Status:** Functional MVP deployed; quality improvements in progress.
 
 ## Project Overview
 
-Recruitment System is a web application that connects recruiters and job seekers.
+Recruitment System connects job seekers and recruiters through two roles:
 
-The platform supports two roles:
+- **User:** Register, log in, browse jobs, apply, and track application status.
+- **Admin:** Create, edit, and delete jobs; review applicants; update application status.
 
-- **Admin:** Create and manage job postings, review applicants, and update application statuses.
-- **User:** Browse jobs, view job details, apply for jobs, and track application statuses.
-
-The project aims to demonstrate RESTful API development, authentication, role-based authorization, database management, and frontend-backend integration.
+The project demonstrates REST APIs, JWT authentication, role-based authorization, relational database design, and React/Express integration.
 
 ## Tech Stack
 
-### Backend
-- Node.js
-- Express.js
-- MySQL
-- mysql2
-- JWT Authentication
-- bcryptjs
-- dotenv
+**Backend:** Node.js, Express.js, MySQL, mysql2, JWT, bcryptjs, dotenv, Zod (registration validation).
 
-### Frontend
-- ReactJS
-- Vite
-- React Router
-- CSS
+**Frontend:** React, Vite, React Router, CSS.
 
-### Development Tools
-- Git & GitHub
-- Visual Studio
-- MySQL Workbench
+**Development:** Git, GitHub, Visual Studio, MySQL Workbench.
+
+**Hosting:** Vercel (frontend), Railway (Express and MySQL).
 
 ## MVP Features
 
 ### Authentication & Authorization
 
-- [x] User Registration
-- [x] User Login
-- [x] Password Hashing with bcrypt
-- [x] JWT Token Generation
-- [x] JWT Authentication Middleware
-- [x] Role-Based Authorization (Admin/User)
+- [x] User registration and login
+- [x] Password hashing with bcrypt
+- [x] JWT generation and authentication middleware
+- [x] Admin/User role authorization
+- [x] Zod validation for registration (tested locally; production verification pending)
 
 ### Job Management
 
-- [x] Create Job (Admin)
-- [x] View All Jobs
-- [x] View Job Details
-- [x] Update Job (Admin)
-- [x] Delete Job (Admin)
+- [x] Create, view, update, and delete jobs
+- [x] Admin-only job mutations
 
 ### Application Management
 
-- [x] Apply for Jobs
-- [x] View My Applications
-- [x] View Job Applicants (Admin)
-- [x] Update Application Status (Admin)
-- [x] Validate Job and Application Existence
-- [x] Validate Application Status
+- [x] Apply for a job and prevent duplicate applications at API level
+- [x] View own applications and application statuses
+- [x] View applicants for a job (Admin)
+- [x] Update status (Admin): Applied, Interview, Offer, Rejected
+- [x] Validate job/application existence and allowed statuses
 
 ### Frontend
 
-- [x] React + Vite Setup
-- [x] Backend API Integration
-- [x] Job Listing Page
-- [x] Job Card Component
-- [x] Job Detail Page
-- [x] React Router Setup
-- [x] Register Page
-- [x] Login Page
-- [x] Authentication State Management
-- [x] Apply Job Integration
-- [x] My Applications Page
-- [x] Admin Dashboard
-- [x] Applicant Management Interface
+- [x] Job listing, job card, and job detail pages
+- [x] Login, register, authentication state, and logout
+- [x] Apply Job integration and status-aware Job Detail
+- [x] My Applications page
+- [x] Admin Dashboard and protected admin routes
+- [x] Create/Edit/Delete Job UI and applicant management UI
 
 ## Database Design
 
-The database consists of three main tables.
+Three tables support the main workflows:
 
-### Users
+| Table | Fields |
+| --- | --- |
+| `users` | `id`, `name`, `email`, `password`, `role`, `create_at` |
+| `jobs` | `id`, `title`, `company`, `description`, `location`, `salary`, `created_by`, `created_at` |
+| `applications` | `id`, `user_id`, `job_id`, `status`, `applied_at` |
 
-Stores user accounts and roles.
-
-- id
-- name
-- email
-- password
-- role
-- created_at
-
-### Jobs
-
-Stores job postings created by admins.
-
-- id
-- title
-- company
-- description
-- location
-- salary
-- created_by
-- created_at
-
-### Applications
-
-Stores job applications submitted by users.
-
-- id
-- user_id
-- job_id
-- status
-- applied_at
-
-Application statuses:
-
-- Applied
-- Interview
-- Offer
-- Rejected
+`users.email` is unique. Foreign keys link jobs to creators and applications to users/jobs. The current schema uses `ON DELETE CASCADE`, so deleting a job also deletes its applications. A database-level unique constraint on `(user_id, job_id)` is still planned.
 
 ## API Endpoints
 
 ### Authentication
 
 | Method | Endpoint | Description |
-|---|---|---|
-| POST | /api/auth/register | Register a new user |
-| POST | /api/auth/login | Login and receive JWT |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Login and receive JWT |
 
 ### Jobs
 
 | Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/jobs | Get all jobs |
-| GET | /api/jobs/:jobId | Get job details |
-| POST | /api/jobs | Create a job (Admin) |
-| PUT | /api/jobs/:jobId | Update a job (Admin) |
-| DELETE | /api/jobs/:jobId | Delete a job (Admin) |
-| POST | /api/jobs/:jobId/apply | Apply for a job |
-| GET | /api/jobs/:jobId/applications | View applicants (Admin) |
+| --- | --- | --- |
+| GET | `/api/jobs` | List jobs |
+| GET | `/api/jobs/:jobId` | Job details |
+| POST | `/api/jobs` | Create job (Admin) |
+| PATCH | `/api/jobs/:jobId` | Partially update job (Admin) |
+| DELETE | `/api/jobs/:jobId` | Delete job (Admin) |
+| POST | `/api/jobs/:jobId/apply` | Apply for a job |
+| GET | `/api/jobs/:jobId/applications` | View applicants (Admin) |
 
 ### Applications
 
 | Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/applications/my | View user's applications |
-| PATCH | /api/applications/:applicationId | Update application status (Admin) |
+| --- | --- | --- |
+| GET | `/api/applications/my` | View own applications |
+| PATCH | `/api/applications/:applicationId` | Update application status (Admin) |
 
 ## Project Structure
 
-    recruitment-system/
-    ├── database/
-    │   └── schema.sql
-    │
-    ├── frontend/
-    │   ├── public/
-    │   ├── src/
-    │   │   ├── components/
-    │   │   │   ├── AdminRoute.jsx
-    │   │   │   ├── ApplicationCard.jsx
-    │   │   │   ├── JobCard.jsx
-    │   │   │   └── NavBar.jsx
-    │   │   ├── context/
-    │   │   │   ├── AuthContext.js
-    │   │   │   ├── AuthContext.jsx
-    │   │   │   └── useAuth.js
-    │   │   ├── pages/
-    │   │   │   ├── AdminDashboard.jsx
-    │   │   │   ├── Applicants.jsx
-    │   │   │   ├── CreateJob.jsx
-    │   │   │   ├── EditJob.jsx
-    │   │   │   ├── JobDetail.jsx
-    │   │   │   ├── JobList.jsx
-    │   │   │   ├── Login.jsx
-    │   │   │   ├── MyApplications.jsx
-    │   │   │   └── Register.jsx
-    │   │   ├── App.jsx
-    │   │   ├── index.css
-    │   │   └── main.jsx
-    │   └── package.json
-    │
-    ├── src/
-    │   ├── config/
-    │   │   └── db.js
-    │   ├── controllers/
-    │   │   ├── applicationController.js
-    │   │   ├── authController.js
-    │   │   └── jobController.js
-    │   ├── middleware/
-    │   │   ├── authMiddleware.js
-    │   │   └── roleMiddleware.js
-    │   └── routes/
-    │       ├── applicationRoutes.js
-    │       ├── authRoutes.js
-    │       └── jobRoutes.js
-    │
-    ├── server.js
-    ├── package.json
-    ├── .gitignore
-    └── README.md
+```text
+recruitment-system/
+├── database/
+│   └── schema.sql
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── vercel.json
+│   └── package.json
+├── src/
+│   ├── config/db.js
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   └── validators/authValidator.js
+├── server.js
+├── package.json
+├── .gitignore
+└── README.md
+```
 
 ## Getting Started
 
@@ -213,98 +133,79 @@ Application statuses:
 - MySQL Server
 - Git
 
-### 1. Clone Repository
+### 1. Clone the repository
 
-    git clone https://github.com/KhoayTay/recruitment-system.git
-    cd recruitment-system
+```bash
+git clone YOUR_REPOSITORY_URL
+cd recruitment-system
+```
 
-### 2. Configure Database
+### 2. Configure the database
 
-Create the MySQL database using:
+Import `database/schema.sql` into a local MySQL database. **Check its `USE` statement first:** the hosted database is named `railway`, while the local database may be named `recruitment_system`. Do not run destructive SQL against production.
 
-    database/schema.sql
+### 3. Configure the backend
 
-### 3. Configure Backend
+Install dependencies at the repository root:
 
-Install dependencies:
+```bash
+npm install
+```
 
-    npm install
+Create a local `.env` file with values appropriate for your machine:
 
-Create a `.env` file in the project root with the following variables:
+```dotenv
+PORT=5000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=your_mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=recruitment_system
+JWT_SECRET=replace_with_a_strong_random_secret
+```
 
-    PORT=5000
-    DB_HOST=localhost
-    DB_USER=root
-    DB_PASSWORD=your_database_password
-    DB_NAME=recruitment_system
-    JWT_SECRET=your_secure_jwt_secret
+Never commit real `.env` values. Start the backend:
 
-Start the backend:
+```bash
+npm start
+```
 
-    node server.js
+Local API: `http://localhost:5000`.
 
-Backend API:
+### 4. Run the frontend
 
-    http://localhost:5000
+In a separate terminal:
 
-### 4. Run Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Navigate to the frontend directory:
-
-    cd frontend
-
-Install dependencies:
-
-    npm install
-
-Start the development server:
-
-    npm run dev
-
-The frontend is typically available at:
-
-    http://localhost:5173
+Vite typically serves the frontend at `http://localhost:5173`. The local Vite proxy forwards `/api` requests to Express; `frontend/vercel.json` provides the production rewrite to Railway.
 
 ## Development Progress
 
 ### Phase 1: Backend Foundation
-- [x] Express Server
-- [x] MySQL Integration
-- [x] Database Schema
-- [x] Authentication
-- [x] Authorization
+- [x] Express and MySQL setup
+- [x] Database schema
+- [x] JWT authentication and role authorization
 
 ### Phase 2: Recruitment Workflow
 - [x] Job CRUD
-- [x] Job Applications
-- [x] Application Status Management
+- [x] Job applications and status management
 
-### Phase 3: Frontend Development
-- [x] React Setup
-- [x] Job Listing
-- [x] Job Detail
-- [x] Login & Register
-- [x] Apply Job
-- [x] My Applications
-- [x] Admin Dashboard
-- [x] Admin Route Protection
-- [x] Admin Job Management
-- [x] Applicant Management
+### Phase 3: Frontend Development & Deployment
+- [x] React pages for candidates and admins
+- [x] Role-protected navigation
+- [x] Vercel and Railway deployment
 
-### Phase 4: Improvements & Deployment
-- [ ] Enhanced Input Validation
-- [ ] Search & Filter Jobs
-- [ ] Pagination
-- [ ] Automated Testing
-- [ ] Authentication Security Improvements
-- [ ] Deployment
-
-## Project Status
-
-**Work in Progress**
-
-The core backend recruitment workflow has been implemented and tested locally.
-
-The frontend currently supports browsing job listings and viewing job details.
-
-Authentication pages, application submission, and admin management interfaces are planned for the next development stages.
+### Phase 4: Improvements (in progress)
+- [x] Register API validation with Zod, tested locally
+- [ ] Validate Create/Edit Job and align Salary rules across UI/API/schema
+- [ ] Standardize HTTP error codes and JSON error handling
+- [ ] Block Admin job applications
+- [ ] Add database UNIQUE constraint for duplicate applications
+- [ ] Automated API tests and CI
+- [ ] Security hardening (rate limiting, headers, session handling)
+- [ ] Search, filtering, pagination, candidate profiles, and UI polish
