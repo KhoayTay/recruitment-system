@@ -2,44 +2,46 @@ const pool = require("../config/db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+const { registerSchema } = require("../validators/authValidator");
+
 const register = async (req, res) => {
-
     try {
+        const validation = registerSchema.safeParse(req.body);
 
-        const { name, email, password } = req.body;
-
-        const [existingUsers] =
-            await pool.query(
-                "SELECT * FROM users WHERE email = ?",
-                [email]
-            );
-
-        if (existingUsers.length > 0) {
-
+        if (!validation.success) {
             return res.status(400).json({
-                message: "Email already exists"
+                message: "Validation failed",
+                errors: validation.error.issues.map((issue) => ({
+                    field: issue.path.join("."),
+                    message: issue.message
+                }))
             });
-
         }
 
-        const hashedPassword =
-            await bcrypt.hash(password, 10);
+        const { name, email, password } = validation.data;
 
-        const [result] =
-            await pool.query(
-                `
-                INSERT INTO users
-                (name,email,password)
-                VALUES (?,?,?)
-                `,
-                [
-                    name,
-                    email,
-                    hashedPassword
-                ]
-            );
+        const [existingUsers] = await pool.query(
+            "SELECT id FROM users WHERE email = ?",
+            [email]
+        );
 
-        res.status(201).json({
+        if (existingUsers.length > 0) {
+            return res.status(409).json({
+                message: "Email already exists"
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const [result] = await pool.query(
+            `
+            INSERT INTO users (name, email, password)
+            VALUES (?, ?, ?)
+            `,
+            [name, email, hashedPassword]
+        );
+
+        return res.status(201).json({
             message: "User registered successfully",
             user: {
                 id: result.insertId,
@@ -48,15 +50,19 @@ const register = async (req, res) => {
             }
         });
 
-    }
-    catch (error) {
+    } catch (error) {
+        console.error("Register error:", error);
 
-        res.status(500).json({
-            message: error.message
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                message: "Email already exists"
+            });
+        }
+
+        return res.status(500).json({
+            message: "Internal server error"
         });
-
     }
-
 };
 
 const login = async (req, res) => {
