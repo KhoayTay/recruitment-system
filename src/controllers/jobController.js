@@ -1,18 +1,35 @@
 const pool = require('../config/db');
+const { createJobSchema } = require("../validators/jobValidator");
 
 // Create a new job
 const createJob = async (req, res) => {
     try {
+        const validation = createJobSchema.safeParse(req.body);
+
+        if (!validation.success) {
+            return res.status(400).json({
+                message: "Validation failed",
+                errors: validation.error.issues.map((issue) => ({
+                    field: issue.path.join("."),
+                    message: issue.message
+                }))
+            });
+        }
+
         const {
             title,
             company,
             description,
             location,
             salary
-        } = req.body;
+        } = validation.data;
 
         const [result] = await pool.query(
-            `INSERT INTO jobs (title, company, description, location, salary, created_by) VALUES (?, ?, ?, ?, ?, ?)`,
+            `
+            INSERT INTO jobs
+            (title, company, description, location, salary, created_by)
+            VALUES (?, ?, ?, ?, ?, ?)
+            `,
             [
                 title,
                 company,
@@ -23,16 +40,16 @@ const createJob = async (req, res) => {
             ]
         );
 
-        res.status(201).json({
-            message: 'Job created successfully',
+        return res.status(201).json({
+            message: "Job created successfully",
             jobId: result.insertId
-        })
+        });
 
     } catch (error) {
-        // console.error(error);
+        console.error("Create job error:", error);
 
-        res.status(500).json({
-            error: error.message
+        return res.status(500).json({
+            message: "Internal server error"
         });
     }
 };

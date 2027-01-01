@@ -20,6 +20,24 @@ function CreateJob() {
 
         if (loading) return;
 
+        // Validate fields before sending the request
+        const fields = {
+            title,
+            company,
+            description,
+            location,
+            salary
+        };
+
+        const emptyField = Object.entries(fields).find(
+            ([, value]) => !value.trim()
+        );
+
+        if (emptyField) {
+            setError(`${emptyField[0]} is required`);
+            return;
+        }
+
         setLoading(true);
         setError("");
 
@@ -75,6 +93,7 @@ function CreateJob() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     required
+                    maxLength={255}
                 />
 
                 <label htmlFor="company">Company</label>
@@ -84,6 +103,7 @@ function CreateJob() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     required
+                    maxLength={255}
                 />
 
                 <label htmlFor="description">
@@ -104,6 +124,7 @@ function CreateJob() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     required
+                    maxLength={255}
                 />
 
                 <label htmlFor="salary">Salary</label>
@@ -112,6 +133,8 @@ function CreateJob() {
                     type="text"
                     value={salary}
                     onChange={(e) => setSalary(e.target.value)}
+                    required
+                    maxLength={100}
                 />
 
                 {error && (
